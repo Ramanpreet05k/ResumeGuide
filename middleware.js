@@ -5,7 +5,7 @@ const ISProtectedRoute = createRouteMatcher([
     "/dashboard(.*)",
     "/resume(.*)",
     "/interview(.*)",
-    "ai-cover-letter(.*)",
+    "/ai-cover-letter(.*)",
     "/onboarding(.*)",
 ])
 
