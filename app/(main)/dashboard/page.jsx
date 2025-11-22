@@ -1,19 +1,17 @@
 import { getIndustryInsights } from "@/actions/dashboard";
+import DashboardView from "./_component/dashboard-view";
 import { getUserOnboardingStatus } from "@/actions/user";
 import { redirect } from "next/navigation";
-import DashboardView from "./_components/dashboard-view";
 
-const IndustryInsightsPage = async () => {
-  // 1. Check onboarding status first
+export default async function DashboardPage() {
   const { isOnboarded } = await getUserOnboardingStatus();
 
-  // 2. Redirect immediately if not onboarded
-  // This stops execution before getIndustryInsights() can run with a null industry
+  // If not onboarded, redirect to onboarding page
+  // Skip this check if already on the onboarding page
   if (!isOnboarded) {
     redirect("/onboarding");
   }
 
-  // 3. ONLY fetch insights if the user is onboarded
   const insights = await getIndustryInsights();
 
   return (
@@ -21,6 +19,4 @@ const IndustryInsightsPage = async () => {
       <DashboardView insights={insights} />
     </div>
   );
-};
-
-export default IndustryInsightsPage;
+}
