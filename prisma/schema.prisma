@@ -1,11 +1,10 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../lib/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url=env("DATABASE_URL")
 }
 
 model User {
@@ -16,18 +15,18 @@ model User {
   imageUrl      String?
   industry      String?    // Combined industry-subindustry (e.g., "tech-software-development")
   industryInsight IndustryInsight? @relation(fields: [industry], references: [industry])
-  
-    // Profile fields
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Profile fields
   bio           String?
   experience    Int?      // Years of experience
-
   
   // Relations
   skills        String[]  // Array of skills
   assessments   Assessment[]
   resume        Resume?
   coverLetter   CoverLetter[]
-
 }
 
 model Assessment {
@@ -55,7 +54,6 @@ model Resume {
   updatedAt   DateTime  @updatedAt
 }
 
-
 model CoverLetter {
   id              String    @id @default(cuid())
   userId          String
@@ -70,7 +68,6 @@ model CoverLetter {
 
   @@index([userId])
 }
-
 
 // Combined Industry Trends and Salary Insights
 model IndustryInsight {
@@ -99,16 +96,4 @@ model IndustryInsight {
   nextUpdate    DateTime  // Scheduled update time
 
   @@index([industry])
-}
-
-enum demandLevel {
-  HIGH 
-  MEDIUM 
-  LOW
-}
-
-enum marketOutlook {
-  POSITIVE 
-  NEUTRAL 
-  NEGATIVE
 }
